@@ -1,59 +1,27 @@
----
+﻿---
 title: "Worklog Tuần 7"
-date: 2024-01-01
-weight: 1
+date: 2026-10-26
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
-
 ### Mục tiêu tuần 7:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Thiết kế giao diện (UI) và xây dựng khung chức năng ban đầu cho dự án.
+* Tự động hóa quy trình triển khai ứng dụng bằng CI/CD Pipeline với Amazon ECR và GitHub Actions.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :---: | :--- | :---: | :---: | :--- |
+| 2 | - Thiết kế Wireframe/UI tổng quan cho ứng dụng Web: luồng xác thực và giao diện chính | 26/10/2026 | 26/10/2026 | <https://github.com/MediMind-Clinical-AI/chatbot_medical> |
+| 3 | - Xây dựng các module chức năng ban đầu: tích hợp API đăng nhập Google OAuth 2.0 & điều hướng người dùng | 27/10/2026 | 27/10/2026 | <https://github.com/MediMind-Clinical-AI/chatbot_medical> |
+| 4 | - Khởi tạo repository trên Amazon ECR, thiết lập Dockerfile đa tầng (Multi-stage build) và chạy thử nghiệm container ở môi trường local | 28/10/2026 | 28/10/2026 | <https://github.com/MediMind-Clinical-AI/chatbot_medical> |
+| 5 | - Xây dựng GitHub Actions workflow: tự động kiểm thử code quality, build Docker image và push lên Amazon ECR | 29/10/2026 | 29/10/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 6 | - Thiết lập script triển khai tự động trên EC2 để pull image mới nhất từ ECR và khởi động lại container | 30/10/2026 | 30/10/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 7 | - Tham gia sự kiện AWS First Cloud AI Journey Community Day | 31/10/2026 | 31/10/2026 | [Sự kiện 3]({{< relref "/4-EventParticipated/4.3-Event3" >}}) |
 
 ### Kết quả đạt được tuần 7:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hoàn thành giao diện cơ bản và tích hợp xác thực người dùng.
+* Hoàn thiện đường ống CI/CD tự động hoá với GitHub Actions và Amazon ECR.

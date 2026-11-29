@@ -1,59 +1,29 @@
 ---
 title: "Worklog Tuần 11"
-date: 2024-01-01
-weight: 2
+date: 2026-11-23
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 11:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Hoàn thiện và thống nhất các phân hệ, giao diện và luồng dữ liệu của dự án.
+* Triển khai dự án và rà soát hoạt động sau khi deploy.
+* Hoàn thành báo cáo thực tập và tổng hợp kết quả dự án.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :---: | :--- | :---: | :---: | :--- |
+| 2 | - Rà soát các phân hệ và chức năng đã phát triển <br> - Lập danh sách nội dung cần hoàn thiện để thống nhất toàn bộ dự án | 23/11/2026 | 23/11/2026 | <https://github.com/MediMind-Clinical-AI/chatbot_medical> |
+| 3 | - Đồng bộ giao diện, cách trình bày dữ liệu và luồng thao tác giữa các phân hệ <br> - Hoàn thiện các điểm còn chưa nhất quán | 24/11/2026 | 24/11/2026 | <https://github.com/MediMind-Clinical-AI/chatbot_medical> |
+| 4 | - Hoàn thiện các chức năng còn lại của dự án <br> - Rà soát và kiểm tra các luồng sử dụng chính trước khi triển khai | 25/11/2026 | 25/11/2026 | <https://github.com/MediMind-Clinical-AI/chatbot_medical> |
+| 5 | - Chuẩn bị cấu hình cần thiết và deploy dự án lên môi trường triển khai <br> - Kiểm tra các chức năng chính sau khi triển khai | 26/11/2026 | 26/11/2026 | <https://github.com/MediMind-Clinical-AI/chatbot_medical> |
+| 6 | - Viết và hoàn thiện báo cáo thực tập <br> - Tổng hợp kết quả, rà soát nội dung và hình ảnh minh họa trong báo cáo | 27/11/2026 | 27/11/2026 | <https://github.com/MediMind-Clinical-AI/chatbot_medical> |
 
 ### Kết quả đạt được tuần 11:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hoàn thiện và thống nhất giao diện, chức năng cùng luồng dữ liệu giữa các phân hệ của dự án.
+* Triển khai dự án và rà soát các chức năng chính trên môi trường đã deploy.
+* Hoàn thành bản báo cáo thực tập, tổng hợp quá trình thực hiện và kết quả dự án.

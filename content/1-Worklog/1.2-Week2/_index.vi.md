@@ -1,59 +1,32 @@
----
+﻿---
 title: "Worklog Tuần 2"
-date: 2024-01-01
-weight: 1
+date: 2026-09-14
+weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 2:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Đến văn phòng làm quen, kết nối với mentor và các thành viên First Cloud AI Journey (FCAJ).
+* Nắm vững nguyên lý quản lý quyền truy cập và bảo mật danh tính với AWS IAM.
+* Tìm hiểu sâu về dịch vụ tính toán đám mây Amazon EC2 và các thành phần cốt lõi đi kèm.
+* Tham gia sự kiện Kickoff khởi động kỳ thực tập OJT.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Các công việc trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :---: | :--- | :---: | :---: | :--- |
+| 2 | - Quản trị quyền truy cập với AWS Identity and Access Management (IAM): <br>&emsp;+ Tìm hiểu nguyên lý Least Privilege (đặc quyền tối thiểu) <br>&emsp;+ Phân biệt IAM Users, User Groups, IAM Roles và IAM Policies (Managed vs Inline) | 21/09/2026 | 21/09/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 3 | - Lên văn phòng: <br>&emsp;+ Làm quen, kết nối với các thành viên và mentor chương trình FCAJ <br>&emsp;+ Đọc, thảo luận và ghi nhớ nội quy, quy định làm việc, văn hóa tại đơn vị thực tập | 22/09/2026 | 22/09/2026 | |
+| 4 | - Thực hành IAM: <br>&emsp;+ Tạo IAM Group và phân quyền theo phòng ban; thêm IAM User mới và kích hoạt chính sách bắt buộc đổi mật khẩu <br>&emsp;+ Tạo IAM Role cho phép tài nguyên AWS tự ủy quyền (Assume Role); gán Role cho EC2 truy cập dịch vụ khác | 23/09/2026 | 23/09/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 5 | - Tìm hiểu chi tiết về Amazon Elastic Compute Cloud (EC2): <br>&emsp;+ Các họ Instance types (General Purpose, Compute Optimized, Memory Optimized) <br>&emsp;+ Khái niệm Amazon Machine Image (AMI), Key Pair, User Data Script <br>&emsp;+ Khái niệm ổ cứng khối Elastic Block Store (EBS) và Elastic IP (EIP) | 24/09/2026 | 24/09/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 6 | - Thực hành EC2: <br>&emsp;+ Khởi tạo EC2 instance với Amazon Linux 2023 <br>&emsp;+ Cấu hình Security Group (Inbound/Outbound rules) <br>&emsp;+ Kết nối SSH bằng Key Pair (.pem) thông qua terminal và cài đặt thử nghiệm Web Server (Nginx) | 25/09/2026 | 25/09/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 7 | - Tham dự sự kiện FCAJ Buildrathon Kickoff tại văn phòng AWS Việt Nam <br> - Tìm hiểu lộ trình First Cloud AI Journey, thể lệ Buildrathon và các nội dung chia sẻ về dự án | 26/09/2026 | 26/09/2026 | [Sự kiện 1]({{< relref "/4-EventParticipated/4.1-Event1" >}}) |
 
-### Kết quả đạt được tuần 2:
+### Kết quả đạt được:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hoà nhập tốt với môi trường làm việc, nắm rõ văn hóa và quy chế làm việc của FCAJ.
+* Hiểu sâu bản chất IAM, tự tay xây dựng hệ thống phân quyền an toàn, chuẩn xác với Users, Groups, Roles và Policies.
+* Nắm chắc cách thức vận hành của Amazon EC2, thực hành khởi tạo máy chủ ảo, cấu hình bảo mật Security Group và SSH kết nối thành công.
+* Nắm được định hướng của chương trình First Cloud AI Journey và các thông tin khởi động FCAJ Buildrathon qua sự kiện ngày 26/09/2026.

@@ -1,57 +1,32 @@
 ---
 title: "Week 2 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-09-14
+weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 2 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Visit the office, connect with mentors and peers in the First Cloud AI Journey (FCAJ) program.
+* Understand the core principles of identity and access management with AWS IAM.
+* Deepen knowledge of Amazon EC2 cloud computing and related core infrastructure components.
+* Participate in the FCAJ Internship Kickoff Event.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks for the week:
 
+| Day | Task | Start Date | End Date | Resource |
+| :---: | :--- | :---: | :---: | :--- |
+| 2 | - Manage access with AWS Identity and Access Management (IAM): <br>&emsp;+ Study the Principle of Least Privilege <br>&emsp;+ Distinguish between IAM Users, User Groups, IAM Roles, and Policies (Managed vs Inline) | 21/09/2026 | 21/09/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 3 | - Office visit: <br>&emsp;+ Meet and network with FCAJ members and program mentors <br>&emsp;+ Review, discuss, and observe internship rules, working regulations, and culture | 22/09/2026 | 22/09/2026 | |
+| 4 | - Practice IAM: <br>&emsp;+ Create IAM Groups with department-based permissions; add IAM Users and enforce password policies <br>&emsp;+ Create IAM Roles for resource delegation (Assume Role); assign EC2 role to access other AWS services | 23/09/2026 | 23/09/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 5 | - Deep dive into Amazon Elastic Compute Cloud (EC2): <br>&emsp;+ Instance type families (General Purpose, Compute Optimized, Memory Optimized) <br>&emsp;+ Amazon Machine Image (AMI), Key Pairs, User Data bootstrap scripts <br>&emsp;+ Elastic Block Store (EBS) volumes and Elastic IP (EIP) addresses | 24/09/2026 | 24/09/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 6 | - Practice EC2: <br>&emsp;+ Launch an EC2 instance using Amazon Linux 2023 <br>&emsp;+ Configure Security Group Inbound and Outbound rules <br>&emsp;+ Connect via SSH using Key Pair (.pem) in the terminal and deploy a sample Nginx Web Server | 25/09/2026 | 25/09/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 7 | - Attend the FCAJ Buildrathon Kickoff at the AWS Vietnam office <br> - Learn about the First Cloud AI Journey roadmap, Buildrathon guidelines, and project presentations | 26/09/2026 | 26/09/2026 | [Event 1]({{< relref "/4-EventParticipated/4.1-Event1" >}}) |
 
 ### Week 2 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Integrated smoothly into the working environment and understood FCAJ guidelines and culture.
+* Mastered IAM fundamentals, successfully building fine-grained access policies using Users, Groups, Roles, and Policies.
+* Gained hands-on proficiency in Amazon EC2 operations: instance provisioning, Security Group hardening, and SSH management.
+* Learned about the First Cloud AI Journey direction and FCAJ Buildrathon launch at the event on September 26, 2026.

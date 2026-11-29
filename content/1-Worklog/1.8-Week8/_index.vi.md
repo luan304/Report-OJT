@@ -1,59 +1,26 @@
----
+﻿---
 title: "Worklog Tuần 8"
-date: 2024-01-01
-weight: 1
+date: 2026-11-02
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
-
 ### Mục tiêu tuần 8:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Tiếp tục tiến độ dự án: Cải thiện giao diện (UI) và phát triển các tính năng thuộc phân hệ Hồ sơ y tế và Cơ sở y tế.
+* Đảm bảo tính liên kết dữ liệu giữa thông tin người bệnh và vị trí địa lý của cơ sở y tế.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :---: | :--- | :---: | :---: | :--- |
+| 2 | - Rà soát và chỉnh sửa thiết kế UI phân hệ Hồ sơ y tế: bố cục hiển thị thông tin bệnh án, tiền sử bệnh và kết quả chẩn đoán | 02/11/2026 | 02/11/2026 | <https://github.com/MediMind-Clinical-AI/chatbot_medical> |
+| 3 | - Phát triển tính năng Hồ sơ y tế: tạo mới, cập nhật hồ sơ cá nhân và quản lý file bệnh án đính kèm | 03/11/2026 | 03/11/2026 | <https://github.com/MediMind-Clinical-AI/chatbot_medical> |
+| 4 | - Chỉnh sửa UI phân hệ Cơ sở y tế: giao diện danh sách bệnh viện/phòng khám và tích hợp bản đồ tìm kiếm | 04/11/2026 | 04/11/2026 | <https://github.com/MediMind-Clinical-AI/chatbot_medical> |
+| 5 | - Phát triển tính năng Cơ sở y tế: tìm kiếm cơ sở y tế theo chuyên khoa, vị trí gần nhất (tích hợp Leaflet / OpenStreetMap) | 05/11/2026 | 05/11/2026 | <https://github.com/MediMind-Clinical-AI/chatbot_medical> |
+| 6 | - Kiểm thử liên thông giữa Hồ sơ y tế và Đặt lịch tại Cơ sở y tế; tối ưu hóa trải nghiệm người dùng trên giao diện web | 06/11/2026 | 06/11/2026 | <https://github.com/MediMind-Clinical-AI/chatbot_medical> |
 
 ### Kết quả đạt được tuần 8:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hoàn thiện giao diện hiện đại, dễ thao tác cho phân hệ Hồ sơ y tế và Cơ sở y tế.
+* Các chức năng quản lý bệnh án cá nhân và tìm kiếm định vị cơ sở y tế hoạt động trơn tru.

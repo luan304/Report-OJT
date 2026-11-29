@@ -1,17 +1,12 @@
 ---
 title: "Internship Report"
-date: 2024-01-01
+date: 2026-09-14
 weight: 1
 chapter: false
 ---
 
     
 # Internship Report
-
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
-
 ### Student Information:
 &emsp; **Full Name:** Phạm Triệu Luân
 
@@ -20,6 +15,9 @@ chapter: false
 &emsp; **Email:** trieuluan2005@gmail.com
 
 &emsp; **University:** FPT University
+
+&emsp; **Student ID:** SE190595
+
 &emsp; **Major:** Artificial Intelligence
 
 &emsp; **Class:** AWS092026
@@ -30,7 +28,7 @@ chapter: false
 
 &emsp; **Internship Duration:** From 14/09/2026 to 14/12/2026
 
-![Your profile picture](/images/avatar.png)
+![Your profile picture](/images/avatar1.jpg)
 
 ### Report Content
 

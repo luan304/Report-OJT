@@ -1,31 +1,28 @@
 ---
 title: "Workshop"
-date: 2024-01-01
+date: "2026-11-27"
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# Secure Hybrid Access to S3 using VPC Endpoints
+# 5. Hands-on Workshop — Building & Deploying MediMind Clinical AI on AWS
 
-#### Overview
+Step-by-step hands-on guide to deploying **MediMind Clinical AI** on a **3-tier AWS VPC (`10.0.0.0/16`)** in **`ap-southeast-1` (Singapore)**.
 
-**AWS PrivateLink** provides private connectivity to AWS services from VPCs and your on-premises networks, without exposing your traffic to the Public Internet.
+- **Live HTTPS Application:** https://d2typ9pphzk4as.cloudfront.net
+- **Live Demo Video (YouTube):** https://www.youtube.com/watch?v=vF3kyvuShqo
+- **Source Repository (`main`):** https://github.com/MediMind-Clinical-AI/chatbot_medical
 
-In this lab, you will learn how to create, configure, and test VPC endpoints that enable your workloads to reach AWS services without traversing the Public Internet.
+## Workshop Roadmap (8 Chapters — 7 FCAJ Core + Future Enhancements)
 
-You will create two types of endpoints to access Amazon S3: a Gateway VPC endpoint, and an Interface VPC endpoint. These two types of VPC endpoints offer different benefits depending on if you are accessing Amazon S3 from the cloud or your on-premises location
-+ **Gateway** - Create a gateway endpoint to send traffic to Amazon S3 or DynamoDB using private IP addresses.You route traffic from your VPC to the gateway endpoint using route tables.
-+ **Interface** - Create an interface endpoint to send traffic to endpoint services that use a Network Load Balancer to distribute traffic. Traffic destined for the endpoint service is resolved using DNS.
-
-#### Content
-
-1. [Workshop overview](5.1-Workshop-overview)
-2. [Prerequiste](5.2-Prerequiste/)
-3. [Access S3 from VPC](5.3-S3-vpc/)
-4. [Access S3 from On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (Bonus)](5.5-Policy/)
-6. [Clean up](5.6-Cleanup/)
+| Chapter | Scope |
+| :--- | :--- |
+| **5.1** | [Workshop Overview & AWS Architecture](5.1-Workshop-overview/) |
+| **5.2** | [Prerequisites (Region, CloudShell, Source)](5.2-Prerequisite/) |
+| **5.3** | [3-Tier Multi-AZ AWS Infrastructure (9 steps: VPC → 2 NAT GWs & S3 Endpoint)](5.3-AWS-Infrastructure/) |
+| **5.4** | [Containerization, EFS & Dual-AZ Auto Scaling (9 steps: ECR → 2/2 Healthy)](5.4-Deploy-MediMind/) |
+| **5.5** | [CloudWatch Operations, Cost Governance & Live Validation (5 steps)](5.5-Operations/) |
+| **5.6** | [Clean up AWS Resources (Complete AWS Console & CLI Teardown Guide)](5.6-Cleanup/) |
+| **5.7** | [Live Product Proof (Production HTTPS & YouTube Demo Video)](5.7-Live-Demo/) |
+| **5.8** | [Future Enhancements (Features, Hybrid OCR & AWS Upgrades)](5.8-Future-Enhancements/) |

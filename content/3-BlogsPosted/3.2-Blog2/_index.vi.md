@@ -1,31 +1,53 @@
 ---
 title: "Blog 2"
-date: 2024-01-01
-weight: 1
+date: 2026-11-10
+weight: 2
 chapter: false
 pre: " <b> 3.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-# SESSION POLICIES TRONG AMAZON EKS POD IDENTITY
+# Kết hợp OCR và LLM để chuyển đổi ảnh phiếu xét nghiệm thành dữ liệu sạch
 
-Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+**Từ ảnh chụp phiếu xét nghiệm đến dữ liệu sạch: Kết hợp OCR và LLM như thế nào?**
 
-Các điểm chính cần nắm:
+Giả sử bạn đang xây dựng một ứng dụng AI y tế hoặc hệ thống EMR, và tính năng cốt lõi là cho phép bệnh nhân tải lên kết quả xét nghiệm máu để AI theo dõi và tư vấn.
 
-* Session policy là một IAM policy inline được chỉ định khi tạo hoặc cập nhật Pod Identity association.
-* Quyền hiệu quả = intersection (giao) giữa permissions của IAM role và session policy → session policy chỉ có thể thu hẹp, không thể mở rộng quyền.
-* Giúp tránh tình trạng over-permissioning khi reuse chung một IAM role cho nhiều workloads có nhu cầu khác nhau.
-* Hỗ trợ cả same-account và cross-account (qua IAM role chaining).
-* Giảm đáng kể số lượng IAM roles cần quản lý, tránh chạm giới hạn quota IAM trong cluster lớn.
-* Cấu hình dễ dàng qua AWS Management Console, AWS CLI hoặc AWS SDK khi tạo association giữa Kubernetes ServiceAccount và IAM role.
+---
 
-Tính năng này đặc biệt hữu ích khi bạn có nhiều ứng dụng chạy trên cùng một IAM role nhưng cần giới hạn quyền khác nhau (ví dụ: một pod chỉ đọc S3 bucket cụ thể, pod khác chỉ gọi một số API nhất định).
+## 1. Nỗi đau khi chỉ dùng OCR truyền thống và RegEx
 
-...Hình ảnh...
+Nếu chỉ dùng các công cụ OCR cơ bản để đọc ảnh, thứ bạn nhận lại là một "bức tường text" trơn tuột không có cấu trúc. Khi cố gắng dùng RegEx để bóc tách từng cột (Tên chỉ số, Kết quả, Đơn vị) sẽ nhanh chóng gặp bế tắc vì:
+- Bệnh viện A ghi là "Glucose", bệnh viện B ghi "GLU", bệnh viện C lại ghi "Đường huyết".
+- Dòng chữ bị lệch, cột bị nhảy lộn xộn do góc chụp của điện thoại bị nghiêng.
+- Việc bảo trì hàng ngàn dòng code cho hàng trăm mẫu form của các bệnh viện thực sự là một cơn ác mộng.
 
-...Link...
+---
 
-...Hướng dẫn...
+## 2. Bộ đôi hoàn hảo: AWS Textract + Amazon Bedrock
+
+### Bước 1 – Trích xuất thô với **Amazon Textract**
+Textract được huấn luyện để nhận diện cấu trúc tài liệu (Forms, Tables), nên nó có thể bóc tách dữ liệu dạng bảng ngay cả khi ảnh mờ, giữ lại bố cục hàng/cột.
+
+### Bước 2 – “Dọn dẹp” bằng **AI sinh (Amazon Bedrock)**
+Nạp toàn bộ text từ Textract vào một LLM (ví dụ: Claude 3) kèm Prompt:
+> "Hãy đóng vai một chuyên gia phân tích dữ liệu lâm sàng, đọc mớ dữ liệu lộn xộn này và trả về cho tôi một cấu trúc JSON chuẩn gồm: Tên chỉ số, Giá trị đo được, Đơn vị, và Khoảng tham chiếu bình thường."
+
+LLM sẽ tự động chuẩn hoá các tên chỉ số ("GLU", "Đường huyết" → "Glucose"), sửa lỗi OCR, bỏ qua thông tin rác và trả về JSON sạch.
+
+---
+
+## 3. Lưu trữ và sử dụng dữ liệu sạch
+- Ảnh/PDF gốc được đẩy lên **Amazon S3** làm bằng chứng y khoa.
+- JSON chuẩn hoá lưu vào **AWS HealthLake** (hoặc cơ sở dữ liệu FHIR) để đồng bộ với các hệ thống y tế quốc tế.
+- Từ JSON này có thể gọi API vẽ biểu đồ, đưa ra cảnh báo rủi ro cho bệnh nhân.
+
+---
+
+### Kết luận
+Việc kết hợp OCR có khả năng nhận dạng cấu trúc (Textract) và sức mạnh ngữ cảnh của LLM (Bedrock) giải quyết trọn vẹn bài toán nhập liệu “khoai” trong ngành y tế. Thay vì viết hàng tháng các quy tắc trích xuất thủ công, các kỹ sư có thể tập trung vào tính năng phân tích lâm sàng thông minh, nâng cao trải nghiệm cho bác sĩ và bệnh nhân.
+
+---
+
+![Ảnh bài viết](image/blog2.jpg)
+
+[Đọc bài viết trên Facebook](https://www.facebook.com/groups/660548818043427/?multi_permalinks=2332532827511676)

@@ -1,126 +1,89 @@
 ---
-title: "Event 1"
-date: 2024-01-01
+title: "Event 1 - FCAJ Buildrathon Kickoff"
+date: 2026-09-26
 weight: 1
 chapter: false
-pre: " <b> 4.1. </b> "
+pre: "<b>4.1. </b>"
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+# Event Report: FCAJ Buildrathon Kickoff
 
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+## Event Overview
 
-### Event Objectives
+On **September 26, 2026**, I attended the Kickoff of the **First Cloud AI Journey (FCAJ)** program at the AWS Vietnam office in Ho Chi Minh City. The agenda covered:
+- Program orientation and roadmap of First Cloud AI Journey
+- Official launch of the FCAJ Buildrathon hackathon
+- Partner networking and opportunities with CMC Global
+- Technical introduction and demo by speaker Truong on a real‑world chatbot problem
+- Detailed analysis of the Market Slack Bot solution
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+---
 
-### Speakers
+## 1. First Cloud AI Journey Program Orientation
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+The opening session presented the vision, structure, and operation model of FCAJ. Key points:
+- **Learning & Growth Track** – workshops, documentation, and assessment milestones for cloud and Generative AI skills
+- **Core Value** – a hands‑on environment that bridges academic learning with enterprise cloud workloads on AWS
 
-### Key Highlights
+These insights clarified my personal goals and the activity timeline for the upcoming Buildrathon
 
-#### Identifying the drawbacks of legacy application architecture
+---
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+## 2. FCAJ Buildrathon Launch
 
-#### Transitioning to modern application architecture – Microservices
+The Buildrathon kickoff introduced:
+- Competition rules, scoring criteria, and team workflow processes
+- Guidance on teamwork, cloud‑resource allocation, and Agile/Scrum project management
 
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
+This gave each team a clear path from idea generation to MVP delivery
 
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
+---
 
-#### Domain-Driven Design (DDD)
+## 3. Partner Engagement & Networking with CMC Global
 
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
+CMC Global shared its corporate culture, digital‑transformation roadmap, and talent‑development programs. A live Q&A helped attendees understand employer expectations for Cloud/AI engineers, and interactive minigames fostered networking
 
-#### Event-Driven Architecture
+---
 
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
+## 4. Real‑World Case Study: Cross‑Team Communication with AI Chatbots
 
-#### Compute Evolution
+Speaker Truong demonstrated a **Triage Bot** that mediates communication between offshore Business Analysts and Vietnam‑based Engineers. The bot automatically receives, categorises, and normalises feedback, showcasing how practical AI projects arise from concrete workflow inefficiencies
 
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
+---
 
-#### Amazon Q Developer
+## 5. Networking and Event Atmosphere
 
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
+The kickoff provided valuable networking opportunities with peers, mentors, and AWS solution architects, and highlighted the professional organization and innovative spirit of the program
 
-### Key Takeaways
+---
 
-#### Design Mindset
+## 6. Summary and Action Plan
 
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
+Key takeaways:
+- **Problem‑first mindset** – start from the core user issue before choosing technology
+- **System‑Prompt engineering** – use `SOUL.md` to define persona, scope, and guardrails for AI agents
+- **Event‑driven chatbot design** – combine Socket Mode, response gating, and memory persistence
+- **Buildrathon readiness** – apply these architectural insights to upcoming internship projects and team assignments
 
-#### Technical Architecture
+---
 
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
+## 7. Event Photos
 
-#### Modernization Strategy
+### Venue and Kickoff Hall
+![Event Venue](images/background.jpg)
 
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
+### Technical demo of the Triage Bot
+![Triage Bot Demo](images/demo%20project.jpg)
 
-### Applying to Work
+### FCAJ Buildrathon launch
+![Buildrathon Kickoff](images/buildhackathon.jpg)
 
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
+### SOUL.md configuration overview
+![SOUL.md Diagram](images/soul.jpg)
 
-### Event Experience
 
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
+---
 
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
+## 8. Conclusion
 
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
-
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
-
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
-
-#### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
-
-#### Some event photos
-*Add your event photos here*  
-
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+The FCAJ Kickoff delivered motivation and concrete engineering knowledge through the Triage Bot and Market Slack Bot case studies. These lessons on problem scoping, AI boundary enforcement, and data‑flow architecture will support my continued research and development work during the OJT internship

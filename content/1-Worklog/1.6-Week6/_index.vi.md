@@ -1,58 +1,28 @@
----
+﻿---
 title: "Worklog Tuần 6"
-date: 2024-01-01
-weight: 1
+date: 2026-10-19
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
-
 ### Mục tiêu tuần 6:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Triển khai máy chủ Amazon EC2 gắn ổ đĩa Amazon EBS (gp3) phục vụ lưu trữ vector database.
+* Cấu hình quản trị máy chủ qua AWS Systems Manager (SSM) thay thế hoàn toàn SSH.
+* Chốt topic đề tài, hoàn thiện ý tưởng và bắt đầu bắt tay vào triển khai dự án thực tế.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :---: | :--- | :---: | :---: | :--- |
+| 2 | - Khởi tạo Amazon EC2 instance (`t3.large`) trong Public Subnet gán với Application Security Group | 19/10/2026 | 19/10/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 3 | - Khởi tạo và gắn ổ đĩa Amazon EBS (`30 GB gp3`) làm persistent storage cho ChromaDB vector và file upload | 20/10/2026 | 20/10/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 4 | - Cấu hình auto-mount EBS trong Linux (fstab), phân quyền truy cập cho Docker non-root user (UID 1000) | 21/10/2026 | 21/10/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 5 | - Cài đặt AWS SSM Agent và gắn IAM Role để quản trị EC2 qua Session Manager (không mở port 22) <br> - Cấu hình biến môi trường trên Systems Manager Parameter Store | 22/10/2026 | 22/10/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 6 | - Chọn topic đề tài và ý tưởng cho project và bắt đầu triển khai dự án | 23/10/2026 | 23/10/2026 | <https://github.com/MediMind-Clinical-AI/chatbot_medical> |
 
 ### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Triển khai thành công máy chủ EC2 t3.large cùng ổ cứng EBS gp3 tối ưu cho vector storage.
+* Quản trị máy chủ an toàn không cần SSH thông qua AWS Systems Manager Session Manager.
+* Thống nhất đề tài và khởi động giai đoạn phát triển dự án thực tế.

@@ -1,57 +1,28 @@
 ---
 title: "Week 6 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-10-19
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
-
 ### Week 6 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Deploy an Amazon EC2 instance attached with Amazon EBS (gp3) for vector database persistence.
+* Configure server management via AWS Systems Manager (SSM) replacing SSH.
+* Finalize the project topic, flesh out project ideas, and start project execution.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks to be implemented this week:
 
+| Day | Task | Start Date | End Date | Resource |
+| :---: | :--- | :---: | :---: | :--- |
+| 2 | - Launch an Amazon EC2 instance (`t3.large`) in Public Subnet associated with Application Security Group | 19/10/2026 | 19/10/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 3 | - Create and attach an Amazon EBS volume (`30 GB gp3`) as persistent storage for ChromaDB vectors and uploads | 20/10/2026 | 20/10/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 4 | - Configure EBS auto-mount on Linux boot (fstab) and grant directory permissions to Docker non-root user (UID 1000) | 21/10/2026 | 21/10/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 5 | - Install AWS SSM Agent and attach IAM Role for EC2 remote administration via Session Manager (port 22 closed) <br> - Store configuration variables in AWS Systems Manager Parameter Store | 22/10/2026 | 22/10/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 6 | - Finalize topic selection and ideas for the project and initiate development | 23/10/2026 | 23/10/2026 | <https://github.com/MediMind-Clinical-AI/chatbot_medical> |
 
 ### Week 6 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Successfully set up an EC2 t3.large instance with EBS gp3 optimized for vector database workloads.
+* Achieved secure, portless instance management using AWS Systems Manager Session Manager.
+* Finalized the project direction and kickstarted the initial project implementation phase.

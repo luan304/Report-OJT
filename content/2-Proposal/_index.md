@@ -1,115 +1,113 @@
 ---
+report_key: "proposal"
+report_language: "en"
+report_fields: {"title": "Project Proposal: MediMind Clinical AI on AWS", "subtitle": "Concise executive proposal covering problem statement, preliminary AWS architecture, 12-week plan, cost estimation, and risk mitigation.", "kpis": [{"label": "PROJECT SCOPE", "value": "5 Modules", "sub": "Triage · OCR · RAG · Nutrition · Booking"}, {"label": "AWS ARCHITECTURE", "value": "Multi-AZ 3-Tier", "sub": "Isolated VPC in Singapore (ap-southeast-1)"}, {"label": "TIMELINE", "value": "12 Weeks", "sub": "From architecture design to Live Demo"}, {"label": "ESTIMATED BUDGET", "value": "$16.86 / $228.76", "sub": "Workshop Demo (~40h) vs 24/7 Production"}], "sections": [{"id": "summary", "code": "2.1", "nav": "Executive Summary", "heading": "Executive Summary", "lead": "MediMind Clinical AI is a digital clinical assistant helping patients screen symptoms safely, understand prescriptions accurately, and prepare pre-visit context—hosted on a secure, cost-efficient AWS architecture.", "blocks": [{"title": "5 Proposed Core Capabilities", "bullets": ["**Safe Symptom Triage:** Classifies Green / Yellow / Red risk levels, triggers 115 emergency warnings early, and blocks unauthorized antibiotic prescribing.", "**Prescription OCR & Verification:** Extracts medication names and dosages, flags discrepancies for user review, and supports medication reminders.", "**Evidence-Based Medical RAG:** Grounds responses in 364 trusted clinical documents from MedlinePlus NIH and Ministry of Health guidelines.", "**Personalized Nutrition:** Computes BMR/TDEE from health profiles and filters allergies & conditions across 2,500 Vietnamese dishes (Mon Ngon Moi Ngay).", "**Pre-Visit Summary & Booking:** Generates concise pre-visit summaries, locates nearby clinics (2,144 facilities in HCMC & Hanoi), and books appointments.", "**Live Demo Video (YouTube):** [Watch the full 5-module & AWS Multi-AZ walkthrough](https://www.youtube.com/watch?v=vF3kyvuShqo)."]}]}, {"id": "problem", "code": "2.2", "nav": "Problem Statement", "heading": "Problem Statement", "lead": "The proposal addresses four recurring bottlenecks in home healthcare and frontline consultations:", "blocks": [{"bullets": ["**Frontline Overload:** Patients arrive without structured symptom history, extending intake times at clinics.", "**Unverified Online Search Risks:** Scattered health advice leads to missed red-flag emergencies or unsafe self-medication.", "**Prescription Misinterpretation:** Abbreviated prescriptions frequently cause dosing errors or missed doses among older and chronic-care patients.", "**Fragmented Patient Experience:** Symptom lookup, therapeutic nutrition, and clinic booking remain siloed across separate apps."]}]}, {"id": "solution", "code": "2.3", "nav": "Objectives & Scope", "heading": "Objectives & Scope", "lead": "Designed to balance clinical safety for end users with AWS Well-Architected best practices under an internship-friendly budget.", "blocks": [{"columns": [{"title": "Core Objectives", "bullets": ["Reliably detect emergency red flags (115) and enforce safe AI outputs.", "Deploy a live, HTTPS-secured, scalable AWS web platform.", "Protect user health data via private subnets, encryption, and zero hardcoded secrets.", "Keep demo cloud spend controlled under a hard $20 AWS Budgets alert."]}, {"title": "Project Scope", "bullets": ["**In Scope:** Full 5-module bilingual (VI/EN) web app, Google OAuth / OTP sign-in, Multi-AZ AWS infrastructure, and step-by-step Workshop documentation.", "**Out of Scope:** Does not replace licensed medical diagnosis or prescriptions; direct hospital HIS / HL7 FHIR integration is deferred to future phases."]}]}]}, {"id": "arch", "code": "2.4", "nav": "Preliminary Architecture", "heading": "Preliminary AWS Solution Architecture", "lead": "Built on a 3-tier isolated VPC (Public – Private App – Private DB) spanning two Availability Zones in Singapore (ap-southeast-1):", "blocks": [{"title": "Overview of the 4 Core Layers", "bullets": ["**Edge & Security:** Amazon CloudFront delivers global HTTPS protected by AWS WAF (OWASP/SQLi/Rate Limit); Route 53 & ACM are planned for custom domain production.", "**Application Tier (Multi-AZ):** Application Load Balancer distributes traffic to Private EC2 instances (Dual-AZ Auto Scaling Group, no Public IP) backed by shared Amazon EFS and Amazon ECR.", "**Data & Secrets Tier:** Amazon RDS for PostgreSQL isolated in Private DB Subnets; Amazon S3 (via S3 Gateway Endpoint) for backups; AWS Secrets Manager for credentials and API keys.", "**AI & Operations:** Outbound NAT Gateways reach Groq API (4-Key Pool Failover), Google OAuth, Gmail SMTP, and Google Maps; Amazon CloudWatch & AWS Budgets handle monitoring and cost control."]}]}, {"id": "timeline", "code": "2.5", "nav": "12-Week Plan", "heading": "Implementation Plan & Timeline (12 Weeks)", "lead": "Executed across four sequential milestones from architecture design to live AWS validation:", "blocks": [{"table": {"headers": ["Phase", "Timeline", "Key Focus"], "rows": [["1. Discovery & Design", "Weeks 1 – 3", "Problem scoping, 3-tier AWS architecture design, and curating medical, nutrition, and facility datasets."], ["2. AI Core & OCR", "Weeks 4 – 6", "Build clinical safety guardrails, citation-backed RAG retrieval, and prescription OCR pipeline."], ["3. Web App & Security", "Weeks 7 – 9", "Complete Nutrition, Map/Booking modules, Google OAuth/OTP authentication, and automated testing."], ["4. AWS Deploy & Demo", "Weeks 10 – 12", "Deploy Multi-AZ AWS stack, configure monitoring/budgets, finalize Workshop docs, and run live demo."]]}}]}, {"id": "budget", "code": "2.6", "nav": "Budget & Cost", "heading": "Budget & AWS Cost Estimation (ap-southeast-1)", "lead": "Transparent Singapore On-Demand estimation (ap-southeast-1), separating hands-on Workshop demo spend from 24/7 Multi-AZ Production:", "blocks": [{"costCards": [{"label": "Workshop Demo (~40h)", "value": "~$16.86 / mo", "note": "Actual Nov spend through Nov 27 is $11.57 (under $20 Budget)."}, {"label": "Live Stack (24/7)", "value": "$207.28 / mo", "note": "2 EC2 + 2 NAT GW + Single-AZ RDS + EFS + WAF + CloudWatch."}, {"label": "Full Multi-AZ (Calculator)", "value": "$228.76 / mo", "note": "Includes Multi-AZ RDS Standby ($2,745.12 / yr · $0 upfront).", "featured": true}], "table": {"headers": ["Core Service Group", "Demo (~40h)", "Full Multi-AZ (24/7)"], "rows": [["Compute & Storage (2 EC2 t3.small, 30 GB EBS)", "$0.00 – $3.17", "$43.69"], ["Database (RDS PostgreSQL Multi-AZ 20 GB)", "$0.00", "$42.24"], ["Networking (1 ALB, 2 NAT GW, 4 IPv4)", "$3.97", "$127.23"], ["Security & Edge (us-east-1 WAF, Secrets, Route 53, S3, ECR)", "~$9.72", "$12.30"], ["Shared Storage & Ops (5 GB EFS, CloudWatch, CodeBuild)", "$0.00", "$3.30"], ["Free Tier (CloudFront Free Plan, ASG, S3 Endpoint, ACM, Budgets, Groq)", "$0.00", "$0.00"], ["**Estimated Monthly Total**", "**~$16.86 / month**", "**$228.76 / month**"]]}, "cta": {"text": "**Custom Domain Note (Route 53 & ACM):** Budgeted at $0.90/month for a production domain; the live Workshop uses CloudFront's built-in HTTPS domain to save domain purchase costs.", "label": "Open AWS Pricing Calculator", "url": "https://calculator.aws/#/estimate?id=ec26a26022ee93e0eb9785a0048f4dca71eb6fb3", "pdfLabel": "Official PDF", "pdfUrl": "static/docs/medimind-aws-pricing-calculator.pdf"}, "foldImage": "View full 13-service AWS Pricing Calculator breakdown image", "image": {"url": "static/images/2-Proposal/aws-pricing-calculator.png", "caption": "Official AWS Pricing Calculator estimate (13 services · $228.76/month · $2,745.12/12 months) — Click to zoom"}}]}, {"id": "risks", "code": "2.7", "nav": "Risks & Mitigation", "heading": "Risk Management & Mitigation", "lead": "Key clinical, operational, security, and cost risks addressed proactively in the design:", "blocks": [{"table": {"headers": ["Key Risk", "Impact", "Proposed Mitigation"], "rows": [["Inaccurate AI advice or missed emergency symptoms", "High", "Apply pre/post clinical safety guardrails, prioritize 115 emergency alerts, and ground answers in curated medical sources."], ["Blurry prescription photos or API rate limits (HTTP 429)", "Medium", "Use 4-key Groq API failover with automatic retries and mandatory user review before saving medications."], ["Health data exposure or leaked credentials", "High", "Isolate EC2 & RDS in Private Subnets, enforce Least-Privilege IAM Roles + Secrets Manager, and mask PII."], ["Single-AZ outage or unexpected cloud billing", "Medium", "Deploy Dual-AZ EC2 ASG & NAT Gateways, CloudWatch Alarms, and a $20 AWS Budgets threshold alert."], ["User over-reliance on AI instead of seeing a doctor (Medical liability)", "High", "Display a clear *Medical Disclaimer*, block definitive diagnoses or antibiotic prescriptions, and consistently guide patients toward appropriate medical facilities for in-person evaluation."], ["Medical guidance, hospital directory, or nutrition catalog becoming outdated", "Medium", "Decouple reference datasets (364 medical documents, 2,144 facilities, 2,500 dishes) from application code so content can be reviewed and re-indexed into RAG periodically without rewriting core logic."], ["High response latency on large prescription photos or slow networks", "Medium", "Preprocess and compress images before OCR, serve static assets through **Amazon CloudFront** for faster page loads, and enforce explicit timeouts with clear status feedback so the UI never freezes."]]}}]}]}
 title: "Proposal"
-date: 2024-01-01
+date: 2026-09-14
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-In this section, you need to summarize the contents of the workshop that you **plan** to conduct.
+# Project Proposal: MediMind Clinical AI on AWS
 
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+> Concise executive proposal covering problem statement, preliminary AWS architecture, 12-week plan, cost estimation, and risk mitigation.
 
-### 1. Executive Summary
-The IoT Weather Platform is designed for the ITea Lab team in Ho Chi Minh City to enhance weather data collection and analysis. It supports up to 5 weather stations, with potential scalability to 10-15, utilizing Raspberry Pi edge devices with ESP32 sensors to transmit data via MQTT. The platform leverages AWS Serverless services to deliver real-time monitoring, predictive analytics, and cost efficiency, with access restricted to 5 lab members via Amazon Cognito.
+## 2.1. Executive Summary
 
-### 2. Problem Statement
-### What’s the Problem?
-Current weather stations require manual data collection, becoming unmanageable with multiple units. There is no centralized system for real-time data or analytics, and third-party platforms are costly and overly complex.
+MediMind Clinical AI is a digital clinical assistant helping patients screen symptoms safely, understand prescriptions accurately, and prepare pre-visit context—hosted on a secure, cost-efficient AWS architecture.
 
-### The Solution
-The platform uses AWS IoT Core to ingest MQTT data, AWS Lambda and API Gateway for processing, Amazon S3 for storage (including a data lake), and AWS Glue Crawlers and ETL jobs to extract, transform, and load data from the S3 data lake to another S3 bucket for analysis. AWS Amplify with Next.js provides the web interface, and Amazon Cognito ensures secure access. Similar to Thingsboard and CoreIoT, users can register new devices and manage connections, though this platform operates on a smaller scale and is designed for private use. Key features include real-time dashboards, trend analysis, and low operational costs.
+### 5 Proposed Core Capabilities
 
-### Benefits and Return on Investment
-The solution establishes a foundational resource for lab members to develop a larger IoT platform, serving as a study resource, and provides a data foundation for AI enthusiasts for model training or analysis. It reduces manual reporting for each station via a centralized platform, simplifying management and maintenance, and improves data reliability. Monthly costs are $0.66 USD per the AWS Pricing Calculator, with a 12-month total of $7.92 USD. All IoT equipment costs are covered by the existing weather station setup, eliminating additional development expenses. The break-even period of 6-12 months is achieved through significant time savings from reduced manual work.
+- **Safe Symptom Triage:** Classifies Green / Yellow / Red risk levels, triggers 115 emergency warnings early, and blocks unauthorized antibiotic prescribing.
+- **Prescription OCR & Verification:** Extracts medication names and dosages, flags discrepancies for user review, and supports medication reminders.
+- **Evidence-Based Medical RAG:** Grounds responses in 364 trusted clinical documents from MedlinePlus NIH and Ministry of Health guidelines.
+- **Personalized Nutrition:** Computes BMR/TDEE from health profiles and filters allergies & conditions across 2,500 Vietnamese dishes (Mon Ngon Moi Ngay).
+- **Pre-Visit Summary & Booking:** Generates concise pre-visit summaries, locates nearby clinics (2,144 facilities in HCMC & Hanoi), and books appointments.
+- **Live Demo Video (YouTube):** [Watch the full 5-module & AWS Multi-AZ walkthrough](https://www.youtube.com/watch?v=vF3kyvuShqo).
 
-### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
+## 2.2. Problem Statement
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+The proposal addresses four recurring bottlenecks in home healthcare and frontline consultations:
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+- **Frontline Overload:** Patients arrive without structured symptom history, extending intake times at clinics.
+- **Unverified Online Search Risks:** Scattered health advice leads to missed red-flag emergencies or unsafe self-medication.
+- **Prescription Misinterpretation:** Abbreviated prescriptions frequently cause dosing errors or missed doses among older and chronic-care patients.
+- **Fragmented Patient Experience:** Symptom lookup, therapeutic nutrition, and clinic booking remain siloed across separate apps.
 
-### AWS Services Used
-- **AWS IoT Core**: Ingests MQTT data from 5 stations, scalable to 15.
-- **AWS Lambda**: Processes data and triggers Glue jobs (two functions).
-- **Amazon API Gateway**: Facilitates web app communication.
-- **Amazon S3**: Stores raw data in a data lake and processed outputs (two buckets).
-- **AWS Glue**: Crawlers catalog data, and ETL jobs transform and load it.
-- **AWS Amplify**: Hosts the Next.js web interface.
-- **Amazon Cognito**: Secures access for lab users.
+## 2.3. Objectives & Scope
 
-### Component Design
-- **Edge Devices**: Raspberry Pi collects and filters sensor data, sending it to IoT Core.
-- **Data Ingestion**: AWS IoT Core receives MQTT messages from the edge devices.
-- **Data Storage**: Raw data is stored in an S3 data lake; processed data is stored in another S3 bucket.
-- **Data Processing**: AWS Glue Crawlers catalog the data, and ETL jobs transform it for analysis.
-- **Web Interface**: AWS Amplify hosts a Next.js app for real-time dashboards and analytics.
-- **User Management**: Amazon Cognito manages user access, allowing up to 5 active accounts.
+Designed to balance clinical safety for end users with AWS Well-Architected best practices under an internship-friendly budget.
 
-### 4. Technical Implementation
-**Implementation Phases**
-This project has two parts—setting up weather edge stations and building the weather platform—each following 4 phases:
-- Build Theory and Draw Architecture: Research Raspberry Pi setup with ESP32 sensors and design the AWS serverless architecture (1 month pre-internship)
-- Calculate Price and Check Practicality: Use AWS Pricing Calculator to estimate costs and adjust if needed (Month 1).
-- Fix Architecture for Cost or Solution Fit: Tweak the design (e.g., optimize Lambda with Next.js) to stay cost-effective and usable (Month 2).
-- Develop, Test, and Deploy: Code the Raspberry Pi setup, AWS services with CDK/SDK, and Next.js app, then test and release to production (Months 2-3).
+### Core Objectives
 
-**Technical Requirements**
-- Weather Edge Station: Sensors (temperature, humidity, rainfall, wind speed), a microcontroller (ESP32), and a Raspberry Pi as the edge device. Raspberry Pi runs Raspbian, handles Docker for filtering, and sends 1 MB/day per station via MQTT over Wi-Fi.
-- Weather Platform: Practical knowledge of AWS Amplify (hosting Next.js), Lambda (minimal use due to Next.js), AWS Glue (ETL), S3 (two buckets), IoT Core (gateway and rules), and Cognito (5 users). Use AWS CDK/SDK to code interactions (e.g., IoT Core rules to S3). Next.js reduces Lambda workload for the fullstack web app.
+- Reliably detect emergency red flags (115) and enforce safe AI outputs.
+- Deploy a live, HTTPS-secured, scalable AWS web platform.
+- Protect user health data via private subnets, encryption, and zero hardcoded secrets.
+- Keep demo cloud spend controlled under a hard $20 AWS Budgets alert.
 
-### 5. Timeline & Milestones
-**Project Timeline**
-- Pre-Internship (Month 0): 1 month for planning and old station review.
-- Internship (Months 1-3): 3 months.
-    - Month 1: Study AWS and upgrade hardware.
-    - Month 2: Design and adjust architecture.
-    - Month 3: Implement, test, and launch.
-- Post-Launch: Up to 1 year for research.
+### Project Scope
 
-### 6. Budget Estimation
-You can find the budget estimation on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01).  
-Or you can download the [Budget Estimation File](../attachments/budget_estimation.pdf).
+- **In Scope:** Full 5-module bilingual (VI/EN) web app, Google OAuth / OTP sign-in, Multi-AZ AWS infrastructure, and step-by-step Workshop documentation.
+- **Out of Scope:** Does not replace licensed medical diagnosis or prescriptions; direct hospital HIS / HL7 FHIR integration is deferred to future phases.
 
-### Infrastructure Costs
-- AWS Services:
-    - AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-    - S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-    - Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-    - AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-    - Amazon API Gateway: $0.01/month (2,000 requests).
-    - AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-    - AWS Glue Crawlers: $0.07/month (1 crawler).
-    - MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
+## 2.4. Preliminary AWS Solution Architecture
 
-Total: $0.7/month, $8.40/12 months
+Built on a 3-tier isolated VPC (Public – Private App – Private DB) spanning two Availability Zones in Singapore (ap-southeast-1):
 
-- Hardware: $265 one-time (Raspberry Pi 5 and sensors).
+![MediMind Clinical AI AWS Architecture Diagram](images/medimind-aws-architecture.png)
 
-### 7. Risk Assessment
-#### Risk Matrix
-- Network Outages: Medium impact, medium probability.
-- Sensor Failures: High impact, low probability.
-- Cost Overruns: Medium impact, low probability.
+### Overview of the 4 Core Layers
 
-#### Mitigation Strategies
-- Network: Local storage on Raspberry Pi with Docker.
-- Sensors: Regular checks and spares.
-- Cost: AWS budget alerts and optimization.
+- **Edge & Security:** Amazon CloudFront delivers global HTTPS protected by AWS WAF (OWASP/SQLi/Rate Limit); Route 53 & ACM are planned for custom domain production.
+- **Application Tier (Multi-AZ):** Application Load Balancer distributes traffic to Private EC2 instances (Dual-AZ Auto Scaling Group, no Public IP) backed by shared Amazon EFS and Amazon ECR.
+- **Data & Secrets Tier:** Amazon RDS for PostgreSQL isolated in Private DB Subnets; Amazon S3 (via S3 Gateway Endpoint) for backups; AWS Secrets Manager for credentials and API keys.
+- **AI & Operations:** Outbound NAT Gateways reach Groq API (4-Key Pool Failover), Google OAuth, Gmail SMTP, and Google Maps; Amazon CloudWatch & AWS Budgets handle monitoring and cost control.
 
-#### Contingency Plans
-- Revert to manual methods if AWS fails.
-- Use CloudFormation for cost-related rollbacks.
+## 2.5. Implementation Plan & Timeline (12 Weeks)
 
-### 8. Expected Outcomes
-#### Technical Improvements: 
-Real-time data and analytics replace manual processes.  
-Scalable to 10-15 stations.
-#### Long-term Value
-1-year data foundation for AI research.  
-Reusable for future projects.
+Executed across four sequential milestones from architecture design to live AWS validation:
+
+| Phase | Timeline | Key Focus |
+| --- | --- | --- |
+| 1. Discovery & Design | Weeks 1 – 3 | Problem scoping, 3-tier AWS architecture design, and curating medical, nutrition, and facility datasets. |
+| 2. AI Core & OCR | Weeks 4 – 6 | Build clinical safety guardrails, citation-backed RAG retrieval, and prescription OCR pipeline. |
+| 3. Web App & Security | Weeks 7 – 9 | Complete Nutrition, Map/Booking modules, Google OAuth/OTP authentication, and automated testing. |
+| 4. AWS Deploy & Demo | Weeks 10 – 12 | Deploy Multi-AZ AWS stack, configure monitoring/budgets, finalize Workshop docs, and run live demo. |
+
+## 2.6. Budget & AWS Cost Estimation (ap-southeast-1)
+
+Transparent Singapore On-Demand estimation (ap-southeast-1), separating hands-on Workshop demo spend from 24/7 Multi-AZ Production:
+
+- **Workshop Demo (~40h):** ~$16.86 / mo — Actual Nov spend through Nov 27 is $11.57 (under $20 Budget).
+- **Live Stack (24/7):** $207.28 / mo — 2 EC2 + 2 NAT GW + Single-AZ RDS + EFS + WAF + CloudWatch.
+- **Full Multi-AZ (Calculator):** $228.76 / mo — Includes Multi-AZ RDS Standby ($2,745.12 / yr · $0 upfront).
+
+| Core Service Group | Demo (~40h) | Full Multi-AZ (24/7) |
+| --- | --- | --- |
+| Compute & Storage (2 EC2 t3.small, 30 GB EBS) | $0.00 – $3.17 | $43.69 |
+| Database (RDS PostgreSQL Multi-AZ 20 GB) | $0.00 | $42.24 |
+| Networking (1 ALB, 2 NAT GW, 4 IPv4) | $3.97 | $127.23 |
+| Security & Edge (us-east-1 WAF, Secrets, Route 53, S3, ECR) | ~$9.72 | $12.30 |
+| Shared Storage & Ops (5 GB EFS, CloudWatch, CodeBuild) | $0.00 | $3.30 |
+| Free Tier (CloudFront Free Plan, ASG, S3 Endpoint, ACM, Budgets, Groq) | $0.00 | $0.00 |
+| **Estimated Monthly Total** | **~$16.86 / month** | **$228.76 / month** |
+
+- **Custom Domain Note (Route 53 & ACM):** Budgeted at $0.90/month for a production domain; the live Workshop uses CloudFront's built-in HTTPS domain to save domain purchase costs. [Open AWS Pricing Calculator](https://calculator.aws/#/estimate?id=ec26a26022ee93e0eb9785a0048f4dca71eb6fb3)
+
+![Official AWS Pricing Calculator estimate (13 services · $228.76/month · $2,745.12/12 months) — Click to zoom](images/aws-pricing-calculator.png)
+*Official AWS Pricing Calculator estimate (13 services · $228.76/month · $2,745.12/12 months) — Click to zoom*
+
+## 2.7. Risk Management & Mitigation
+
+Key clinical, operational, security, and cost risks addressed proactively in the design:
+
+| Key Risk | Impact | Proposed Mitigation |
+| --- | --- | --- |
+| Inaccurate AI advice or missed emergency symptoms | High | Apply pre/post clinical safety guardrails, prioritize 115 emergency alerts, and ground answers in curated medical sources. |
+| Blurry prescription photos or API rate limits (HTTP 429) | Medium | Use 4-key Groq API failover with automatic retries and mandatory user review before saving medications. |
+| Health data exposure or leaked credentials | High | Isolate EC2 & RDS in Private Subnets, enforce Least-Privilege IAM Roles + Secrets Manager, and mask PII. |
+| Single-AZ outage or unexpected cloud billing | Medium | Deploy Dual-AZ EC2 ASG & NAT Gateways, CloudWatch Alarms, and a $20 AWS Budgets threshold alert. |
+| User over-reliance on AI instead of seeing a doctor (Medical liability) | High | Display a clear *Medical Disclaimer*, block definitive diagnoses or antibiotic prescriptions, and consistently guide patients toward appropriate medical facilities for in-person evaluation. |
+| Medical guidance, hospital directory, or nutrition catalog becoming outdated | Medium | Decouple reference datasets (364 medical documents, 2,144 facilities, 2,500 dishes) from application code so content can be reviewed and re-indexed into RAG periodically without rewriting core logic. |
+| High response latency on large prescription photos or slow networks | Medium | Preprocess and compress images before OCR, serve static assets through **Amazon CloudFront** for faster page loads, and enforce explicit timeouts with clear status feedback so the UI never freezes. |

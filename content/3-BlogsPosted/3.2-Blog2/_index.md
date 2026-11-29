@@ -1,31 +1,53 @@
 ---
 title: "Blog 2"
-date: 2024-01-01
-weight: 1
+date: 2026-11-10
+weight: 2
 chapter: false
 pre: " <b> 3.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+# Combining OCR and LLM to Turn Lab Test Images into Clean Data
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+**From a photo of a laboratory report to clean, structured data: How do OCR and LLM work together?**
 
-Key points to know:
+Imagine you are building a medical AI application or an EMR system, and the core feature is allowing patients to upload their blood test results so the AI can monitor and advise.
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+---
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+## 1. The pain of using plain OCR and RegEx
 
-...Image...
+If you rely on basic OCR tools to read the image, what you get back is a flat "wall of text" with no structure. Trying to parse that with regular expressions quickly hits a wall because:
+- Hospital A writes "Glucose", Hospital B writes "GLU", Hospital C writes "Đường huyết".
+- Text lines are skewed, columns jump around due to the phone angle.
+- Maintaining thousands of lines of parsing logic for hundreds of hospital‑specific forms becomes a nightmare for developers.
 
-...Link...
+---
 
-...Guide...
+## 2. The perfect duo: AWS Textract + Amazon Bedrock
+
+### Step 1 – Raw extraction with **Amazon Textract**
+Textract is trained to recognise document structures (forms, tables), so it can pull tabular data even from blurry images while preserving row/column layout.
+
+### Step 2 – "Cleaning" with **generative AI (Amazon Bedrock)**
+Feed the raw text from Textract into a large language model (e.g., Claude 3) with a prompt such as:
+> "Act as a clinical data analyst, read this messy extracted text and return a canonical JSON containing: test name, measured value, unit, and normal reference range."
+
+The LLM will automatically normalise different names ("GLU", "Đường huyết" → "Glucose"), correct OCR typos, drop irrelevant noise, and output a clean JSON.
+
+---
+
+## 3. Storing and using the clean data
+- The original image/PDF is stored in **Amazon S3** as medical evidence.
+- The standardised JSON is written to **AWS HealthLake** (or any FHIR‑compatible health database) for seamless integration with international health systems.
+- From this JSON you can call APIs to plot health trends, generate alerts, or provide personalized guidance to patients.
+
+---
+
+### Conclusion
+By pairing a structure‑aware OCR engine (Textract) with the contextual reasoning of an LLM (Bedrock), you solve the most stubborn data‑entry problem in healthcare. Instead of spending months writing manual extraction rules, engineers can focus on building smart clinical analytics that improve the experience for doctors and patients alike.
+
+---
+
+![Post image](image/blog2.jpg)
+
+[Read the post on Facebook](https://www.facebook.com/groups/660548818043427/?multi_permalinks=2332532827511676)

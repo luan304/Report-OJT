@@ -1,126 +1,85 @@
 ---
-title: "Event 2"
-date: 2024-01-01
-weight: 1
+title: "Event 2 - AWS Cloud and AI Day Hanoi"
+date: 2026-09-29
+weight: 2
 chapter: false
-pre: " <b> 4.2. </b> "
+pre: "<b> 4.2 </b>"
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+# Event Report: AWS Cloud and AI Day Hanoi
 
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+## Event Information
 
-### Event Objectives
+- **Event:** AWS Cloud and AI Day Hanoi
+- **Date:** September 29, 2026
+- **Main event location:** Hanoi, Vietnam
+- **My participation:** Viewing party in Ho Chi Minh City
+- **Role:** Viewing party attendee
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+## Overview
 
-### Speakers
+I joined the viewing party in Ho Chi Minh City to watch sessions from AWS Cloud and AI Day Hanoi. Since the main event took place in Hanoi, this report describes my experience at the local viewing party
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+The program covered cloud computing, artificial intelligence, software engineering, and current technology solutions. The sessions offered insights into how businesses use AWS and AI to build systems that are scalable, secure, and reliable
 
-### Key Highlights
+Topics I followed included cloud architecture, AI Agents, AI-assisted software development, security, and service operations
 
-#### Identifying the drawbacks of legacy application architecture
+## Key Topics
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+### 1. Scalable cloud architecture
 
-#### Transitioning to modern application architecture – Microservices
+Several sessions discussed designing distributed systems that can maintain performance and availability as traffic grows. The content also introduced Amazon Dynamo, a key-value storage system designed to handle high request volumes
 
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
+This helped me better understand how reliability, performance, and scalability factor into systems built for a growing user base
 
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
+### 2. AI Agents in practical applications
 
-#### Domain-Driven Design (DDD)
+AI Agents and AI-native applications were among the event's prominent topics. Speakers described how agents can automate tasks, support software development workflows, and help teams work more efficiently
 
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
+The sessions also addressed considerations for deploying AI, including output quality, result evaluation, and human review in important situations. I learned that practical AI deployment requires suitable workflows and system management in addition to selecting a model
 
-#### Event-Driven Architecture
+### 3. AI-assisted software development
 
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
+The event introduced AI coding assistants and ways to incorporate AI Agents into development workflows. AI tools can speed up some tasks, while teams still need to analyze requirements, test their work, review security, and prepare for deployment
 
-#### Compute Evolution
+I took away that AI can assist with programming, but coding fundamentals and system design skills remain essential for evaluating and improving a product
 
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
+### 4. Cloud security and operations
 
-#### Amazon Q Developer
+Cloud sessions covered vulnerability detection, automated security checks, and safe operational practices. They reinforced for me that security should be considered throughout both system development and operations
 
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
+### 5. AWS solutions and enterprise AI
 
-### Key Takeaways
+The event presented AWS solutions for developing AI applications, analyzing data, monitoring systems, and supporting business needs. These examples helped me see how cloud platforms can support the practical adoption of AI solutions
 
-#### Design Mindset
+## What I Learned
 
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
+After the viewing party, I had a better understanding of:
 
-#### Technical Architecture
+- Considerations for designing and operating large-scale cloud systems
+- AI Agent use cases and AI-native applications
+- Combining AI tools with software development workflows
+- Security, monitoring, and cloud service operations
+- Applying AWS services and AI to practical business problems
 
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
+## Personal Reflection
 
-#### Modernization Strategy
+The viewing party helped me connect what I have studied with the way technology is used in business. Beyond the technical content, the sessions gave me new perspectives on application design, system modernization, and collaboration among product development teams
 
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
+The event also reminded me to keep learning about cloud computing, AI, and software engineering as I prepare for future technology projects
 
-### Applying to Work
+## Viewing Party Photos
 
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
+These photos show the viewing party in Ho Chi Minh City. The attendee badge displays the name of the main event, AWS Cloud and AI Day Hanoi
 
-### Event Experience
+![AWS Cloud and AI Day Hanoi - Photo 1](images/4.2.1.jpg)
 
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
+![AWS Cloud and AI Day Hanoi - Photo 2](images/4.2.2.jpg)
 
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
+![AWS Cloud and AI Day Hanoi - Photo 3](images/4.2.3.jpg)
 
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
+![AWS Cloud and AI Day Hanoi - Photo 4](images/4.2.4.jpg)
 
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
+![AWS Cloud and AI Day Hanoi - Photo 5](images/4.2.5.jpg)
 
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
-
-#### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
-
-#### Some event photos
-*Add your event photos here*  
-
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+![AWS Cloud and AI Day Hanoi - Photo 6](images/4.2.6.jpg)

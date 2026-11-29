@@ -1,125 +1,85 @@
 ---
-title: "Event 2"
-date: 2024-01-01
-weight: 1
+title: "Sự kiện 2 - AWS Cloud and AI Day Hanoi"
+date: 2026-09-29
+weight: 2
 chapter: false
-pre: " <b> 4.2. </b> "
+pre: "<b> 4.2 </b>"
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+# Báo cáo tham gia sự kiện: AWS Cloud and AI Day Hanoi 
 
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+## Thông tin sự kiện
 
-### Mục Đích Của Sự Kiện
+- **Tên chương trình:** AWS Cloud and AI Day Hanoi
+- **Ngày diễn ra:** 29/09/2026
+- **Địa điểm tổ chức:** Hà Nội, Việt Nam
+- **Hình thức tôi tham gia:** Viewing party tại TP. Hồ Chí Minh
+- **Vai trò:** Người tham dự buổi xem chung
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+## Giới thiệu
 
-### Danh Sách Diễn Giả
+Em tham dự viewing party ở TP. Hồ Chí Minh để theo dõi các nội dung được phát từ AWS Cloud and AI Day Hanoi. Bởi vì sự kiện chính diễn ra tại Hà Nội, trải nghiệm trong bản báo cáo này phản ánh buổi xem chung tại TP. Hồ Chí Minh
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+Sự kiện tập trung vào cloud, AI Agent, kỹ thuật phần mềm và những giải pháp công nghệ đang được ứng dụng hiện nay. Qua các phần chia sẻ người tham dự có thể tìm hiểu cách doanh nghiệp đang sử dụng AWS và AI để xây dựng hệ thống linh hoạt, an toàn và hoạt động ổn định
 
-### Nội Dung Nổi Bật
+Các chủ đề em theo dõi gồm kiến trúc cloud, AI Agent, công cụ AI hỗ trợ lập trình, bảo mật và vận hành dịch vụ
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+## Những nội dung đáng chú ý
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+### 1. Thiết kế hệ thống cloud có khả năng mở rộng
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+Một số phiên tập trung vào cách thiết kế hệ thống phân tán để duy trì hiệu năng và độ sẵn sàng khi lượng truy cập tăng. Nội dung cũng đề cập đến Amazon Dynamo, hệ thống lưu trữ key-value được xây dựng để xử lý quy mô truy cập lớn
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+Qua phần này, tôi hiểu thêm cách cân nhắc độ tin cậy, hiệu suất và khả năng mở rộng khi xây dựng hệ thống phục vụ nhiều người dùng
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+### 2. AI Agent trong ứng dụng thực tế
 
-#### Domain-Driven Design (DDD)
+AI Agent và các ứng dụng được thiết kế xoay quanh AI là những chủ đề nổi bật. Diễn giả trình bày cách các tác nhân AI có thể hỗ trợ tự động hóa công việc, tham gia vào quy trình phát triển phần mềm và giúp đội ngũ làm việc hiệu quả hơn
 
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
+Các phiên cũng nhắc đến những yêu cầu cần tính đến khi đưa AI vào sử dụng, chẳng hạn như kiểm soát chất lượng đầu ra, đánh giá kết quả và bố trí con người rà soát ở những tình huống quan trọng. Tôi nhận ra rằng triển khai AI còn đòi hỏi quy trình xử lý và quản lý phù hợp, bên cạnh việc lựa chọn mô hình
 
-#### Event-Driven Architecture
+### 3. AI hỗ trợ quy trình phát triển phần mềm
 
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
+Chương trình giới thiệu trợ lý lập trình AI và cách phối hợp AI Agent vào các bước phát triển. Công cụ AI có thể rút ngắn một số công việc, nhưng nhóm phát triển vẫn cần phân tích yêu cầu, kiểm thử, xem xét bảo mật và chuẩn bị triển khai
 
-#### Compute Evolution
+Em rút ra rằng AI có thể hỗ trợ công việc lập trình, còn kiến thức nền về code và tư duy thiết kế hệ thống vẫn rất cần thiết để đánh giá và hoàn thiện sản phẩm
 
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
+### 4. Bảo mật và vận hành trên cloud
 
-#### Amazon Q Developer
+Các chia sẻ về cloud đề cập đến việc nhận diện lỗ hổng, tự động hóa một phần hoạt động kiểm tra bảo mật và tổ chức quy trình vận hành an toàn. Qua đó, em hiểu bảo mật cần được tính đến trong cả quá trình xây dựng lẫn vận hành hệ thống
 
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+### 5. Dịch vụ AWS và ứng dụng AI cho doanh nghiệp
 
-### Những Gì Học Được
+Một số giải pháp AWS được giới thiệu trong bối cảnh phát triển ứng dụng AI, phân tích dữ liệu, theo dõi hệ thống và đáp ứng nhu cầu doanh nghiệp. Những ví dụ này giúp tôi hình dung rõ hơn vai trò của nền tảng cloud trong việc đưa giải pháp AI vào thực tế
 
-#### Tư Duy Thiết Kế
+## Kiến thức thu nhận được
 
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
+Sau buổi xem chung, tôi có thêm hiểu biết về:
 
-#### Kiến Trúc Kỹ Thuật
+- Các yếu tố cần cân nhắc khi thiết kế và vận hành hệ thống cloud quy mô lớn
+- Những hướng ứng dụng AI Agent và mô hình ứng dụng AI-native
+- Cách kết hợp công cụ AI với các bước phát triển phần mềm
+- Bảo mật, giám sát và quản lý hoạt động của dịch vụ cloud
+- Việc áp dụng dịch vụ AWS và AI vào các bài toán thực tế
 
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
+## Cảm nhận
 
-#### Chiến Lược Hiện Đại Hóa
+Buổi viewing party giúp tôi liên hệ các kiến thức đã học với cách công nghệ được sử dụng trong môi trường doanh nghiệp. Ngoài nội dung kỹ thuật, các phiên chia sẻ còn giúp tôi có thêm góc nhìn về thiết kế ứng dụng, nâng cấp hệ thống và phối hợp trong đội ngũ phát triển sản phẩm
 
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
+Sự kiện cũng nhắc tôi cần tiếp tục cập nhật kiến thức về Cloud Computing, AI và Software Engineering để chuẩn bị tốt hơn cho những dự án sau này
 
-### Ứng Dụng Vào Công Việc
+## Hình ảnh tại viewing party
 
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+Các hình ảnh dưới đây ghi lại buổi xem chung ở TP. Hồ Chí Minh. Thẻ tham dự hiển thị tên sự kiện chính AWS Cloud and AI Day Hanoi
 
-### Trải nghiệm trong event
+![AWS Cloud and AI Day Hanoi - Hình ảnh 1](images/4.2.1.jpg)
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
+![AWS Cloud and AI Day Hanoi - Hình ảnh 2](images/4.2.2.jpg)
 
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
+![AWS Cloud and AI Day Hanoi - Hình ảnh 3](images/4.2.3.jpg)
 
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
+![AWS Cloud and AI Day Hanoi - Hình ảnh 4](images/4.2.4.jpg)
 
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
+![AWS Cloud and AI Day Hanoi - Hình ảnh 5](images/4.2.5.jpg)
 
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
-
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
-
-#### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+![AWS Cloud and AI Day Hanoi - Hình ảnh 6](images/4.2.6.jpg)

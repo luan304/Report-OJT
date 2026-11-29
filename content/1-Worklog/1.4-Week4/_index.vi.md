@@ -1,59 +1,28 @@
----
+﻿---
 title: "Worklog Tuần 4"
-date: 2024-01-01
-weight: 1
+date: 2026-10-05
+weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
-
 ### Mục tiêu tuần 4:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Lên ý tưởng, định hình đề tài và chuẩn bị viết Proposal.
+* Phân tích kiến trúc mạng nâng cao và thiết lập bảo mật danh tính với AWS IAM.
+* Thiết lập hệ thống cảnh báo ngân sách với AWS Budgets.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :---: | :--- | :---: | :---: | :--- |
+| 2 | - Triển khai các topic <br> - Lên ý tưởng viết proposal <br> - Xem xét các hướng đề tài phù hợp với kiến thức đã học | 05/10/2026 | 05/10/2026 | <https://github.com/MediMind-Clinical-AI/chatbot_medical> |
+| 3 | - Phân tích kiến trúc tổng thể MediMind Clinical AI trên region Singapore (`ap-southeast-1`) <br> - Lập sơ đồ phân vùng mạng chi tiết | 06/10/2026 | 06/10/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 4 | - Khởi tạo Amazon VPC (`10.0.0.0/16`), cấu hình Internet Gateway <br> - Phân chia Public Subnet và Private Subnet trên 2 Availability Zones (`ap-southeast-1a`, `ap-southeast-1b`) | 07/10/2026 | 07/10/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 5 | - Cấu hình AWS IAM: Tạo IAM Roles, Policies theo nguyên tắc Least Privilege <br> - Cấu hình Security Groups (Application SG & Database SG) | 08/10/2026 | 08/10/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 6 | - Cấu hình AWS Budgets: Thiết lập hạn mức ngân sách và tạo cảnh báo qua email khi chi phí vượt ngưỡng | 09/10/2026 | 09/10/2026 | <https://cloudjourney.awsfcaj.com/> |
 
 ### Kết quả đạt được tuần 4:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Xác định được các hướng đề tài tiềm năng và chuẩn bị nội dung viết Proposal.
+* Thiết kế và triển khai hoàn thiện hạ tầng mạng Amazon VPC đa AZ với phân tách Public/Private Subnet an toàn.
+* Thiết lập hệ thống phân quyền IAM chặt chẽ và cơ chế giám sát chi phí tự động với AWS Budgets.
